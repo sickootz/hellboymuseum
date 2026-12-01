@@ -173,13 +173,13 @@ s = idx.read_text(encoding='utf-8')
 s = re.sub(r'<!-- seo-browse -->.*?<!-- /seo-browse -->', '', s, flags=re.S)
 browse = ('<!-- seo-browse --><nav class="seo-browse" aria-label="Browse the archive" style="padding:26px 5%%;border-top:1px solid #363030;font-size:14px">'
           '<strong style="letter-spacing:.12em;font-size:12px">BROWSE THE ARCHIVE</strong><p style="margin:10px 0 0;line-height:2">'
-          '<a href="collection/">All %d exhibits</a>%s</p></nav><!-- /seo-browse -->'
+          '<a href="collection/">All %d exhibits</a>%s · <a href="play/">Play the mini-game</a></p></nav><!-- /seo-browse -->'
           % (len(items), ''.join(' · <a href="collection/%s.html">%s</a>' % (slug(c), esc(c)) for c in cat_order)))
 s = s.replace('<footer>', browse + '<footer>', 1)
 idx.write_text(s, encoding='utf-8')
 
 # ---- sitemap ----
-urls = [('/', 1.0)] + [('/collection/', 0.9)] + [('/collection/%s.html' % slug(c), 0.8) for c in cat_order] + \
+urls = [('/', 1.0)] + [('/collection/', 0.9)] + [('/play/', 0.7)] + [('/collection/%s.html' % slug(c), 0.8) for c in cat_order] + \
        [('/exhibits/' + it['file'], 0.6) for it in items]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u, pr in urls:
